@@ -124,10 +124,13 @@
     function signInWithGoogle() {
       const provider = new firebase.auth.GoogleAuthProvider();
       auth.signInWithPopup(provider)
-        .then((result) => {
-          const user = result.user;
-          alert("Welcome, " + user.email);
-        })
+  .then((result) => {
+    const user = result.user;
+    // Save user info to local storage (optional)
+    localStorage.setItem("userEmail", user.email);
+    // Redirect to upload page
+    window.location.href = "upload.html";
+  })
         .catch((error) => {
           console.error("Login error:", error.message);
         });
